@@ -21,8 +21,6 @@ Les commandes se font depuis le dossier `api/` (là où se trouve le `Dockerfile
  
 Le point final de `docker build` est obligatoire.
  
-Ensuite, ouvrir http://localhost:8000/docs et tester `GET /similar` avec un titre, par exemple `Future choice whatever`.
- 
 Pour arrêter le conteneur : `Ctrl+C` dans le terminal.
  
 ### Erreurs fréquentes
@@ -31,7 +29,7 @@ Pour arrêter le conteneur : `Ctrl+C` dans le terminal.
 - `requires 1 argument` : le point final manque, ou la commande est lancée hors du dossier `api/`.
 - `port is already allocated` : un autre programme utilise le port 8000. Arrêtez-le ou utilisez `-p 8001:8000` puis ouvrez http://localhost:8001/docs.
 
-Ouvrir ensuite http://localhost:8000/docs
+Ouvrir ensuite http://localhost:8000/docs et tester `GET /similar` avec un titre, par exemple `Future choice whatever`.
 
 ## Tester les endpoints
 
