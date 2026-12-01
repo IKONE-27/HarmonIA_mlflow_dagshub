@@ -10,6 +10,27 @@
     pip install -r requirements.txt
     uvicorn app.main:app
 
+## Lancer avec Docker
+ 
+Prérequis : Docker Desktop installé et **lancé** (attendre « Engine running »).
+Les commandes se font depuis le dossier `api/` (là où se trouve le `Dockerfile`).
+ 
+    cd api
+    docker build -t harmonia-api .
+    docker run -p 8000:8000 harmonia-api
+ 
+Le point final de `docker build` est obligatoire.
+ 
+Ensuite, ouvrir http://localhost:8000/docs et tester `GET /similar` avec un titre, par exemple `Future choice whatever`.
+ 
+Pour arrêter le conteneur : `Ctrl+C` dans le terminal.
+ 
+### Erreurs fréquentes
+ 
+- `failed to connect to the docker API` : Docker Desktop n'est pas démarré.
+- `requires 1 argument` : le point final manque, ou la commande est lancée hors du dossier `api/`.
+- `port is already allocated` : un autre programme utilise le port 8000. Arrêtez-le ou utilisez `-p 8001:8000` puis ouvrez http://localhost:8001/docs.
+
 Ouvrir ensuite http://localhost:8000/docs
 
 ## Tester les endpoints
