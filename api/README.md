@@ -33,5 +33,12 @@ Ouvrir ensuite http://localhost:8000/docs et tester `GET /similar` avec un titre
 
 ## Tester les endpoints
 
-    GET /similar?titre=Future choice whatever
-    pytest
+Avec l'API lancée (`uvicorn app.main:app` ou Docker), ouvrez http://localhost:8000/docs et testez `GET /similar` avec le titre `Future choice whatever`.
+
+Ou directement dans le navigateur :
+
+    http://localhost:8000/similar?titre=Future%20choice%20whatever
+
+Tests automatiques (depuis le dossier `api/`, environnement virtuel actif) :
+
+    python -m pytest
