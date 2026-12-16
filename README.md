@@ -1,84 +1,83 @@
-# HarmonIA — Configuration MLflow et DagsHub
+# HarmonIA — Classification de genres musicaux
 
-Projet : classification de chansons par genre musical et suggestion
-de genres similaires pour le client fictif Musical Stream.
+Projet de classification de chansons par genre musical, avec suggestion de genres
+alternatifs et de chansons proches, pour le client fictif Musical Stream.
 
-Ce dépôt individuel appartient à IKONE-27 et s'inscrit dans le
-projet HarmonIA de l'équipe 5.
+Dépôt du projet HarmonIA de l'équipe 5 (Koné Kolo Kagniaidjou Nel-Anthony et
+Dagnogo Yaqoub), cours « Projet IA : Méthodologie et déploiement », session
+Automne 2026.
+
+## Résultat en bref
+
+- Modèle retenu : Gradient Boosting optimisé (scikit-learn 1.6.1), 12 genres,
+  9 variables audio en entrée.
+- Test : F1 macro 0,0811 et accuracy 0,0822. Les cibles du contrat (F1 macro
+  ≥ 0,12 et accuracy > 0,12) ne sont pas atteintes : le modèle se situe au niveau
+  du hasard (1/12 ≈ 0,083).
+- Latence médiane : 0,0024 s pour le pipeline et 0,0063 s pour l'API (mesure
+  locale). La cible de 0,1 s est atteinte.
+- Solution : API FastAPI testée (6 tests pytest) et image Docker. Aucune mise en
+  ligne infonuagique.
+- Usage : prototype expérimental. Les prédictions doivent être vérifiées par un
+  humain.
+
+## Contenu du dépôt
+
+- `api/` : API FastAPI, modèle sérialisé, catalogue de démonstration, tests et
+  Dockerfile. Voir [api/README.md](api/README.md).
+- `HarmonIA_Jalon2_Optimisation.ipynb` : préparation des données, comparaison des
+  modèles, optimisation et évaluation (Jalon 2).
+- `HarmonIA_MLflow_DagsHub.ipynb` : configuration du suivi MLflow et DagsHub.
+- `.gitignore`.
+
+## Démarrage rapide
+
+Depuis le dossier `api/` (Docker Desktop lancé) :
+
+    docker build -t harmonia-api .
+    docker run -p 8000:8000 harmonia-api
+
+Ouvrir ensuite http://localhost:8000/docs et tester `GET /similar` avec le titre
+`Future choice whatever`. L'installation sans Docker, les erreurs fréquentes et
+les tests sont décrits dans [api/README.md](api/README.md).
 
 ## Liens du projet
 
-- GitHub :
-  https://github.com/IKONE-27/HarmonIA_mlflow_dagshub
-- DagsHub :
-  https://dagshub.com/IKONE-27/HarmonIA_mlflow_dagshub
-- Interface publique MLflow :
-  https://dagshub.com/IKONE-27/HarmonIA_mlflow_dagshub.mlflow/
+- GitHub : https://github.com/IKONE-27/HarmonIA_mlflow_dagshub
+- DagsHub : https://dagshub.com/IKONE-27/HarmonIA_mlflow_dagshub
+- Interface MLflow : https://dagshub.com/IKONE-27/HarmonIA_mlflow_dagshub.mlflow/
 
-## Configuration vérifiée le 3 novembre 2026
+## Suivi des expériences
 
-- Notebook exécuté dans Google Colab.
-- Dépôt GitHub public connecté à DagsHub.
-- Connexion du client MLflow au serveur de suivi DagsHub.
-- Enregistrement d'une exécution de test.
-- Consultation de cette exécution en navigation privée,
-  sans connexion à DagsHub.
+- Campagne MLflow : `HarmonIA_Jalon2_20261112_225027_b52cc2`, soit 8 exécutions
+  (cinq références, deux recherches d'hyperparamètres et une exécution finale).
+- Exécution finale : `0ec322b618d545c3a85a32d6687808f9`.
+- Le modèle est conservé en fichier joblib (`api/models/pipeline_final.joblib`),
+  sans Model Registry. Le commit Git n'était pas enregistré lors des calculs.
 
-Versions observées lors du test :
-- Python : 3.13.18
-- MLflow, client Python : 3.17.2
-- DagsHub, client Python : 0.7.3
+## Données et attribution
 
-## Preuve de fonctionnement
+Jeu de données : *Spotify Music Analytics Dataset (2015–2025)* de Rohit Kumar,
+Kaggle, 85 000 chansons synthétiques, licence CC BY 4.0.
+https://www.kaggle.com/datasets/rohiteng/spotify-music-analytics-dataset-20152025
 
-Dans l'interface MLflow, ouvrir :
+Le CSV d'origine n'est pas inclus. Le fichier `api/data/catalogue.csv` (84 979
+chansons) en est une version modifiée : les 21 chansons sans titre ont été exclues
+et seules les colonnes utiles à l'API ont été conservées.
 
-- Expérience : HarmonIA_Test_Configuration
-- Exécution : verification_colab_dagshub
-- Statut : Finished
-- Métrique technique : test_connexion = 1
+## Limites
 
-Cette métrique vérifie l'enregistrement d'une valeur de test.
-Elle ne représente ni une accuracy ni un F1-score.
-
-## Notebook
-
-Le fichier HarmonIA_MLflow_DagsHub.ipynb contient :
-1. L'installation des bibliothèques MLflow et DagsHub.
-2. La vérification des imports et des versions.
-3. La configuration de la connexion à DagsHub.
-4. Une exécution de test sans entraînement.
-5. Les cellules et les anciennes sorties du notebook de modélisation
-   HarmonIA, conservées comme base de travail.
-
-Les entraînements n'ont pas été réexécutés dans le cadre du test
-de configuration. Leur suivi MLflow reste à intégrer.
-
-## Refaire uniquement le test de configuration dans Colab
-
-1. Télécharger le notebook et l'importer dans Google Colab.
-2. Enregistrer une copie dans Google Drive.
-3. Exécuter les cellules d'installation et de vérification des versions.
-4. Exécuter la cellule de connexion et s'authentifier avec un compte
-   disposant des droits d'écriture sur ce dépôt DagsHub.
-5. Exécuter la cellule du test de configuration.
-
-Une nouvelle exécution sera créée à chaque lancement de la cellule
-de test. Il n'est pas nécessaire d'exécuter tout le notebook pour
-vérifier la connexion.
-
-## Données de modélisation
-
-Les cellules de modélisation nécessitent le fichier :
-spotify_2015_2025_85k-selected-columns.csv
-
-Ce CSV n'est pas inclus dans ce dépôt à cette étape.
-Il n'est pas nécessaire pour le test de connexion MLflow.
+- Données synthétiques : aucune garantie sur de vraies chansons.
+- Performance au niveau du hasard ; probabilités non calibrées.
+- Séparation par chanson et non par artiste ; jeu de test déjà consulté dans
+  l'historique du projet.
+- La variable `popularity` doit être connue au moment de la prédiction.
+- La similarité repose sur neuf variables audio et n'est pas validée musicalement.
+- Latence mesurée en local seulement ; pas d'authentification ni de journalisation.
+- Réduction de la curation (−50 %) et satisfaction (≥ 4/5) non mesurées.
 
 ## Sécurité
 
-Aucun token ni mot de passe ne doit être écrit dans le notebook
-ou publié dans le dépôt.
-
-Les sorties contenant un lien temporaire d'autorisation doivent
-être effacées avant de publier une nouvelle version du notebook.
+Aucun token ni mot de passe ne doit figurer dans un notebook ou dans le dépôt.
+Effacer les sorties contenant un lien temporaire d'autorisation avant de publier
+un notebook.

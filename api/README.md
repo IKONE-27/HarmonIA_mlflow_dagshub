@@ -1,3 +1,31 @@
+# HarmonIA API
+
+API FastAPI qui prédit le genre musical d'une chanson (12 genres) à partir de
+neuf caractéristiques audio, propose trois genres alternatifs et retrouve des
+chansons proches dans un catalogue de démonstration. Le modèle (Gradient Boosting
+optimisé, fichier `models/pipeline_final.joblib`) est un prototype expérimental :
+sur le test, F1 macro 0,0811 et accuracy 0,0822, soit un niveau proche du hasard.
+Il ne doit pas être utilisé pour classer un catalogue sans vérification humaine.
+
+## Endpoints
+
+- `GET /health` : vérifie que le service répond (`{"status": "ok"}`).
+- `GET /ready` : indique si le modèle est chargé.
+- `GET /similar` : paramètres `titre`, `artiste` (facultatif) et `n` (1 à 20, 5 par
+  défaut). La recherche essaie d'abord le titre exact, puis un titre partiel, et
+  retient la première chanson trouvée. Elle renvoie cette chanson, la prédiction du
+  modèle et les chansons proches avec leur distance. Un titre introuvable donne une
+  erreur 404.
+- `POST /v1/predict` : reçoit les neuf variables (`duration_ms`, `popularity`,
+  `danceability`, `energy`, `loudness`, `mode`, `instrumentalness`, `tempo`,
+  `release_year`) et renvoie `genre_principal`, `probabilite_estimee` et
+  `genres_alternatifs`. Une entrée invalide donne une erreur 422.
+
+Les versions de scikit-learn (1.6.1), pandas et numpy sont épinglées dans
+`requirements.txt` pour que le modèle se recharge correctement. Les commandes
+doivent être lancées depuis le dossier `api/`, car le catalogue est lu dans
+`data/catalogue.csv`. Retour au [README du dépôt](../README.md).
+
 ## Récupérer le projet
 
     git clone https://github.com/IKONE-27/HarmonIA_mlflow_dagshub.git
